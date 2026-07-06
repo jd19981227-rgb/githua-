@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub 中文翻译助手设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>GitHub 中文翻译助手设置</h1>
+        <p>API Key 保存在 Chrome storage 中。插件只在 github.com 页面运行，翻译时会把你主动翻译的文本片段发送给配置的翻译服务。</p>
+      </header>
+
+      <form id="settingsForm">
+        <section>
+          <h2>翻译服务</h2>
+          <label>
+            服务接口
+            <select name="provider">
+              <option value="openai-compatible">OpenAI-compatible Chat Completions</option>
+            </select>
+          </label>
+          <label>
+            API Endpoint
+            <input name="endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions">
+          </label>
+          <label>
+            Model
+            <input name="model" type="text" placeholder="gpt-4o-mini">
+          </label>
+          <label>
+            API Key
+            <input name="apiKey" type="password" autocomplete="off" placeholder="sk-...">
+          </label>
+        </section>
+
+        <section>
+          <h2>翻译行为</h2>
+          <label>
+            默认显示模式
+            <select name="displayMode">
+              <option value="original">原文</option>
+              <option value="translated">中文翻译</option>
+              <option value="bilingual">中英文对照</option>
+            </select>
+          </label>
+          <label>
+            单次请求最大字符数
+            <input name="maxCharsPerRequest" type="number" min="1500" max="16000" step="500">
+          </label>
+          <label>
+            请求间隔毫秒
+            <input name="rateLimitMs" type="number" min="0" max="10000" step="100">
+          </label>
+          <label>
+            失败重试次数
+            <input name="retryCount" type="number" min="0" max="5" step="1">
+          </label>
+          <label class="check">
+            <input name="sendSelectionFromCode" type="checkbox">
+            允许在我主动选中代码时发送选中文本翻译
+          </label>
+        </section>
+
+        <section class="notice">
+          <h2>隐私提示</h2>
+          <p>插件不会收集 GitHub 账号信息，不会自动上传代码块内容。README、Issue、PR、Discussion、Release、Wiki 等被你点击翻译的可读文本会发送到你配置的翻译服务。</p>
+        </section>
+
+        <footer>
+          <button type="submit" class="primary">保存设置</button>
+          <button type="button" id="clearCache">清空翻译缓存</button>
+          <span id="status" aria-live="polite"></span>
+        </footer>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

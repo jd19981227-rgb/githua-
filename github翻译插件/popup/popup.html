@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub 中文翻译助手</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <div>
+          <h1>GitHub 中文翻译助手</h1>
+          <p>专业技术内容中英文对照阅读</p>
+        </div>
+        <span class="status" id="status">就绪</span>
+      </header>
+
+      <section class="actions">
+        <button id="translatePage" class="primary" type="button">翻译当前页面</button>
+        <button id="rescan" type="button">重新识别内容</button>
+      </section>
+
+      <section class="field">
+        <label for="mode">显示模式</label>
+        <select id="mode">
+          <option value="original">原文</option>
+          <option value="translated">中文翻译</option>
+          <option value="bilingual">中英文对照</option>
+        </select>
+      </section>
+
+      <section class="links">
+        <button id="openOptions" type="button">API 与隐私设置</button>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
